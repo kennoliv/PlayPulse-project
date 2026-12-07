@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Edit Song | PlayPulse</title>
+	
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<div class="edit-song-container">
+	
+	<h1>Edit Song</h1>
+	
+	<form>
+	<div class="edit-select">
+		
+		<label for="songId">Select Song </label>
+		
+		<select id="songId" name="songId">
+			<option value="">Select Song</option>
+			
+			<option th:each="song : ${songs}"
+					th:value="${song.id}"
+					th:text="${song.title}">
+			</option>
+		</select>
+	</div>
+		
+	<div class="edit-form">
+	
+		<label for="title">Song Title</label>
+		<input type="text" id="title" name="title">
+		
+		<label for="title">Artist</label>
+		<input type="text" id="artist" name="artist">
+		
+		<label for="title">Genre</label>
+		<input type="text" id="genre" name="genre">
+		
+	</div>
+	
+		<button type="submit" class="edit-button">Save</button>
+	</form>
+		
+		<div class="return-link">
+		<a th:href="@{/dashboard}">Return to Dashboard</a>
+		</div>
+		
+	</div>
+	
+</body>
+</html>

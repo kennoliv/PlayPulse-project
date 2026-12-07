@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Dashboard | PlayPulse</title>
+	
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<div class="dashboard-container">
+	<h1>Welcome, <span th:text="${name}">User</span>!</h1>
+	
+	<h2>My Music</h2>
+	
+	<table class="song-table">
+		<thread>
+			<tr>
+				<th>Song</th>
+				<th>Artist</th>
+				<th>Genre</th>
+			</tr>
+		</thread>
+		
+		<tbody>
+			<tr th:if="${#lists.isEmpty(songs)}">
+				<td colspan="3">No songs added.</td>
+			</tr>
+			
+			<tr th:each="song, stat : ${songs}"
+				th:classappend="${stat.index >= 5} ? 'extra-song' : ''"
+				th:style="${stat.index >= 5} ? 'display:none;' : ''">
+				
+				<td th:text="${song.title}">SONG TITLE</td>
+				<td th:text="${song.artist}">ARTIST</td>
+				<td th:text="${song.genre}">GENRE</td>
+		</tbody>
+	</table>
+	
+	<div class="view-more">
+		<button type="button" id="viewMoreButton"
+			th:if="${#lists.size(songs) > 5}"
+			onclick="toggleSongs()">
+				View More
+		</button>
+		
+	</div>
+	
+	<div class="modify-songs">
+		<a th:href="@{/songs/add}" class="action-button">Add</a>
+		<a th:href="@{/songs/edit}" class="action-button">Edit</a>
+		<a th:href="@{/songs/delete}" class="action-button">Delete</a>
+	</div>
+	</div>
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

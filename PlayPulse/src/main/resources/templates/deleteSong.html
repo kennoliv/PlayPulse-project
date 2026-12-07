@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Delete Song | PlayPulse</title>
+	
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<div class="delete-song-container">
+	
+	<h1>Delete Song</h1>
+	
+	<form th:action="@{/songs/delete}" method="post">
+	<div class="delete-form">
+	
+		<label for="songId">Select Song </label>
+		
+		<select id="songId" name="songId" required>
+			<option value="">Select Song</option>
+			
+			<option th:each="song : ${songs}"
+					th:value="${song.id}"
+					th:text="${song.title}">
+			</option>
+		</select>
+		
+	</div>
+		
+		<button type="submit" class="delete-button">Delete</button>
+	</form>
+	
+		<div class="return-link">
+		<a th:href="@{/dashboard}">Return to Dashboard</a>
+		</div>
+	</div>
+	
+</body>
+</html>
