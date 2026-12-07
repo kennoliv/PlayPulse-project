@@ -10,7 +10,7 @@
 * MySQL Server
 
 ## Instructions for Initially Running PlayPulse
-1. Download the project from GitHub
+1. Download the PlayPulse-project repository from GitHub
 2. Import the project as an Existing Maven Project in Eclipse IDE
 3. Create a MySQL database
 4. Set up a database URL, username, and password based on your MySQL setup in the "application.properties" file in Eclipse
